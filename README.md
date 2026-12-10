@@ -4,6 +4,8 @@
 
 <p align="center"><b>A launcher built to get more frames out of modest PCs.</b></p>
 
+<p align="center"><a href="https://mjostafa2229.github.io/ReD_LIne/"><b>▶ Try the launcher</b></a> &nbsp;·&nbsp; <a href="https://mjostafa2229.github.io/ReD_LIne/#menu"><b>▶ Try the in-game F10 menu</b></a></p>
+
 > **Work in progress.** There is no download and no source code here yet. Both will be added when the project is finished.
 
 > **You need to get your own game files.** None are included, and none will be.
@@ -47,7 +49,7 @@ It is not claimed to be the fastest build for every PC. Proper before-and-after 
 | **Graphics** | Presets from Extreme Low to Ultra, plus individual settings for textures, shadows, lighting, water, world detail and more |
 | **Upscaling** | FSR or DLSS, with selectable render size and sharpening |
 | **Frame generation** | 2x to 4x, depending on your card |
-| **Frame cap** | 15, 20, 30, 40 or 60 FPS |
+| **Frame cap** | 15, 20, 30, 40 or 60 FPS, or no cap |
 | **Shaders** | Prepares them before the game appears, with a progress window |
 | **Mods** | Mods folder with an on/off switch per mod, and import from an older install |
 | **Saves** | Install ready-made saves; your own are backed up and can be restored |
