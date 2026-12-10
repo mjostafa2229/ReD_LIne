@@ -37,6 +37,18 @@ details .row{grid-template-columns:300px 1fr;margin-bottom:6px}
 #play{background:#333;border:0;color:#fff;border-radius:3px;font:700 22px "Open Sans",sans-serif;padding:12px 60px;cursor:pointer}
 .list{background:#2b2b2b;height:200px}
 [hidden]{display:none!important}
+/* Phones: the launcher stacks, and the menu shows its panel without the game beside it. */
+@media (max-width:700px){
+ body{padding:12px 6px}
+ #launcher{width:100%;height:auto;min-height:75vh}
+ .row,details .row{grid-template-columns:1fr;gap:4px;margin-bottom:12px}
+ select,input[type=text]{box-sizing:border-box;width:100%;min-width:0;height:38px}
+ .line{flex-wrap:wrap;gap:4px}.line input{flex:1 0 100%}
+ .btns{flex-wrap:wrap}.body{padding:16px 12px}
+ nav{gap:18px}nav button{font-size:19px}
+ #play{padding:12px 28px}
+ canvas{aspect-ratio:1060/1080;touch-action:none}
+}
 </style>
 </head>
 <body>
@@ -133,7 +145,9 @@ const reset=()=>{const was=JSON.parse(original)[tab],i=at[tab];Object.assign(row
 const goTab=t=>{tab=(t+MENU.length)%MENU.length;draw()};
 const goRow=i=>{const n=rowsOf(tab).length;at[tab]=(i+n)%n;draw()};
 
+const phone=matchMedia('(max-width:700px)');
 function draw(){
+ const wide=phone.matches?1060:1920;if(cv.width!==wide)cv.width=wide;
  const m=MENU[tab],help=m.help[at[tab]];hits=[];
  // The game behind the panel: a plain stand-in.
  const sky=c.createLinearGradient(0,0,0,1080);sky.addColorStop(0,'#3b4a6b');sky.addColorStop(.6,'#c9805a');sky.addColorStop(.61,'#33302f');sky.addColorStop(1,'#151414');
@@ -201,14 +215,19 @@ function draw(){
   slab(x0,1033,x1,1059,5,RED);text(x0+7,1046,name,HEAD(17,700),WHITE);right=x0-24;
  }
 }
-cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*1920/r.width,y=(e.clientY-r.top)*1080/r.height;
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/r.width,y=(e.clientY-r.top)*1080/r.height;
  for(let i=hits.length-1;i>=0;i--){const [a,b,d,f,go]=hits[i];if(x>=a&&x<=d&&y>=b&&y<=f){go();break}}cv.focus()};
 cv.onwheel=e=>{e.preventDefault();goRow(Math.max(0,Math.min(rowsOf(tab).length-1,at[tab]+Math.sign(e.deltaY))))};
+// A finger dragged up or down moves through the rows.
+let drag=null;
+cv.ontouchstart=e=>drag=e.touches[0].clientY;
+cv.ontouchmove=e=>{if(drag===null)return;const d=drag-e.touches[0].clientY;if(Math.abs(d)<24)return;drag=e.touches[0].clientY;goRow(Math.max(0,Math.min(rowsOf(tab).length-1,at[tab]+Math.sign(d))))};
+phone.onchange=()=>!cv.hidden&&draw();
 cv.onkeydown=e=>{const k=e.key.toLowerCase();
  const f={arrowup:()=>goRow(at[tab]-1),arrowdown:()=>goRow(at[tab]+1),arrowleft:()=>step(-1),arrowright:()=>step(1),enter:()=>step(1),q:()=>goTab(tab-1),e:()=>goTab(tab+1),' ':reset}[k];
  if(f){e.preventDefault();f()}};
 
-function show(menu){$('#wrap').hidden=menu;cv.hidden=!menu;$('#hint').hidden=!menu;$('#bL').className=menu?'':'on';$('#bM').className=menu?'on':'';if(menu){draw();cv.focus()}history.replaceState(null,'',menu?'#menu':'#launcher')}
+function show(menu){$('#wrap').hidden=menu;cv.hidden=!menu;$('#hint').hidden=!menu;if(phone.matches)$('#hint').textContent='Tap tabs, rows and choices. Swipe up or down on the menu to scroll.';$('#bL').className=menu?'':'on';$('#bM').className=menu?'on':'';if(menu){draw();cv.focus()}history.replaceState(null,'',menu?'#menu':'#launcher')}
 $('#bL').onclick=()=>show(false);$('#bM').onclick=()=>show(true);
 Promise.all([HEAD(20),HEAD(20,700)].map(f=>document.fonts.load(f))).finally(()=>!cv.hidden&&draw());
 if(location.hash==='#menu')show(true);
