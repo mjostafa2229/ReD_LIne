@@ -29,3 +29,9 @@ No game files are included, and none will be.
 ## Screenshot
 
 <img src="screenshot.png" width="640" alt="ReD_LIne launcher">
+
+## Disclaimer
+
+- **You need to get your own game files.** ReD_LIne does not include or provide any game files.
+- The author is not responsible for anything you do with this app.
+- By using it, you accept full responsibility for how you use it.
