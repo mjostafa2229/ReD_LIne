@@ -66,6 +66,8 @@ public sealed class Deck : Control
     public Func<string> Status = () => "";
     public Func<bool> CanPlay = () => true;
     public Action Play = () => { };
+    /// The support link in the footer.
+    public Action? Support;
     int section;
     double scroll, content;
     List<Row> rows = new();
@@ -197,7 +199,15 @@ public sealed class Deck : Control
         c.DrawText(ft, new Point(play.X + 32, play.Y + 18));
         if (can) Write(c, "\u25B8", play.Right - 36, play.Y + 22, 22, Ink, Heavy, right: true);
         if (can) hits.Add((play, Play, null));
-        var s = Make(Status(), 13, Dim, Face, w - 260 - Gap * 2);
+        var link = "BUY ME A COFFEE \u25B8";
+        var lw = Make(link, 12.5, Dim, Heavy).Width;
+        var linkBox = new Rect(play.X - lw - Gap - 12, h - Foot + 1, lw + 24, Foot - 1);
+        if (Support != null)
+        {
+            Write(c, link, play.X - Gap, h - Foot + 30, 12.5, Hot(linkBox) ? Red : Dim, Heavy, right: true);
+            hits.Add((linkBox, Support, null));
+        }
+        var s = Make(Status(), 13, Dim, Face, Math.Max(120, w - 260 - Gap * 2 - lw - 40));
         s.MaxTextHeight = 44;
         c.DrawText(s, new Point(Gap, h - Foot + 28));
     }

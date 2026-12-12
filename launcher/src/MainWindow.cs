@@ -15,6 +15,7 @@ public sealed class MainWindow : Window
     List<(string Name, string Url)>? saves;
     bool savesLoading;
 
+    const string SupportUrl = "https://buymeacoffee.com/mostafa3603";
     static readonly string[] Frames = { "15", "20", "24", "30", "40", "60", "unlimited" };
     static readonly string[] Budgets = { "default", "1500", "2000", "2500", "3000", "3500" };
 
@@ -31,6 +32,7 @@ public sealed class MainWindow : Window
         deck.Status = () => status;
         deck.CanPlay = () => !busy;
         deck.Play = Play;
+        deck.Support = () => OpenUrl(SupportUrl);
         deck.Sections.Add(new Section { Name = "Game", Blurb = "The game file, the frame rate and how much memory it may use.", Rows = PlayRows });
         foreach (var (name, blurb, groups) in Pages)
             deck.Sections.Add(new Section { Name = name, Blurb = blurb, Rows = () => CatalogRows(groups) });
@@ -157,6 +159,7 @@ public sealed class MainWindow : Window
             Row.Button("Use the default cache folder", "Puts the cache back next to the launcher.", "Reset", () => SetCache("")),
             Row.Button("Import saves and shaders from an old install", "Copies saves and prepared shaders from an old runner folder. This can take minutes.", "Import", () => _ = ImportOld()),
             Row.Button("Open the logs folder", "Opens the folder with play.log.", "Open", () => Open(Paths.Logs)),
+            Row.Button("Support ReD_LIne", "Buy the author a coffee. Opens a web page.", "Open", () => OpenUrl(SupportUrl)),
             Row.Button("Licenses", "Shows the licenses of the parts ReD_LIne uses.", "Show", ShowLicenses),
         };
         foreach (var found in ModFiles.FindOldInstalls().Take(1))
@@ -303,6 +306,17 @@ public sealed class MainWindow : Window
         catch (Exception e) { status = "Could not start: " + e.Message; }
         busy = false;
         deck.Refresh();
+    }
+
+    void OpenUrl(string url)
+    {
+        try
+        {
+            var info = new ProcessStartInfo(OperatingSystem.IsWindows() ? url : "xdg-open") { UseShellExecute = OperatingSystem.IsWindows() };
+            if (!OperatingSystem.IsWindows()) info.ArgumentList.Add(url);
+            Process.Start(info);
+        }
+        catch (Exception e) { Say(e.Message); }
     }
 
     void Open(string folder)
