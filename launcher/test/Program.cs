@@ -93,6 +93,13 @@ var refused = false;
 try { SaveFiles.InstallZip(empty); } catch (InvalidDataException) { refused = true; }
 Check(refused && File.Exists(Path.Combine(SaveFiles.Folder, "mine")), "a zip without saves changes nothing");
 
+var runtimeFolder = Path.Combine(tmp, "rt"); Directory.CreateDirectory(runtimeFolder);
+var savedHome = Paths.Home; Paths.Home = runtimeFolder;
+Check(!Runtimes.Present, "runtime missing in an empty folder");
+var runtimeProblem = Runtimes.Get(_ => { }).GetAwaiter().GetResult();
+Check(runtimeProblem == null && Runtimes.Present && new FileInfo(Path.Combine(runtimeFolder, "D3D12Core.dll")).Length == 4874024, "runtime downloaded, checked and unpacked");
+Paths.Home = savedHome;
+
 AppBuilder.Configure<App>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
 var w = new MainWindow();
 w.Show();

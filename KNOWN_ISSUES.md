@@ -1,4 +1,4 @@
-# Known problems (v0.1.0)
+# Known problems (v0.1.1)
 
 - **Near-black shading on cards without DXR 1.1** (GTX 16 series and older): characters and shaded buildings look almost black in sunlight. There is no indirect light on these cards. A brightening pass was tried and made the picture look washed out, so it is off.
 - **Haze in some interiors** (a gas station, the prison common room). Cause not found yet.

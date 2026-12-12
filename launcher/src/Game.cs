@@ -131,6 +131,7 @@ public static class Game
     {
         if (!File.Exists(c.GameExe)) return "Choose the game file (game_scarlett_master.exe) first.";
         if (!File.Exists(Paths.RunnerExe)) return $"The runner is missing: {Paths.RunnerExe}";
+        if (!Runtimes.Present) return "The Microsoft D3D12 runtime is missing. Open the System page and press Get next to \"Get the D3D12 runtime\".";
         if (c.CacheDir != "" && !Directory.Exists(c.CacheDir)) return $"The cache folder is not there (drive unplugged?): {c.CacheDir}";
         if (!OperatingSystem.IsWindows())
         {

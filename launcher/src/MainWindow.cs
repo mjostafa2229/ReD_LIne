@@ -62,7 +62,19 @@ public sealed class MainWindow : Window
 
     // ----- sections -----
 
-    List<Row> PlayRows() => new()
+    List<Row> PlayRows()
+    {
+        var rows = PlayRowsCore();
+        if (!Runtimes.Present)
+            rows.InsertRange(0, new[]
+            {
+                Row.Line("One step first"),
+                Row.Button("Get the D3D12 runtime", "The game needs Microsoft's D3D12 runtime beside the engine. This downloads it from Microsoft (35 MB) and checks it.", "Get", () => _ = GetRuntime()),
+            });
+        return rows;
+    }
+
+    List<Row> PlayRowsCore() => new()
     {
         Row.Button("Game file", "The game's main program (game_scarlett_master.exe).", "Browse", () => _ = BrowseGame(), () => config.GameExe.Length == 0 ? "not chosen" : Path.GetFileName(config.GameExe)),
         Row.Pick("Graphics preset", "Sets many options at once. Changing one afterwards makes it Custom.", () => Catalog.PresetNames,
@@ -157,6 +169,7 @@ public sealed class MainWindow : Window
         {
             Row.Button("Cache folder", "Where pipelines and shaders are kept.", "Change", () => _ = ChooseCache(), () => Paths.Cache),
             Row.Button("Use the default cache folder", "Puts the cache back next to the launcher.", "Reset", () => SetCache("")),
+            Row.Button("Get the D3D12 runtime", "Microsoft's D3D12 runtime (Agility SDK " + Runtimes.Version + ") beside the engine. Downloaded from Microsoft and checked.", Runtimes.Present ? "Again" : "Get", () => _ = GetRuntime(), () => Runtimes.Present ? "installed" : "missing"),
             Row.Button("Import saves and shaders from an old install", "Copies saves and prepared shaders from an old runner folder. This can take minutes.", "Import", () => _ = ImportOld()),
             Row.Button("Open the logs folder", "Opens the folder with play.log.", "Open", () => Open(Paths.Logs)),
             Row.Button("Support ReD_LIne", "Buy the author a coffee. Opens a web page.", "Open", () => OpenUrl(SupportUrl)),
@@ -174,6 +187,16 @@ public sealed class MainWindow : Window
     }
 
     // ----- actions -----
+
+    async Task GetRuntime()
+    {
+        if (busy) return;
+        busy = true;
+        Say("Starting...");
+        var problem = await Runtimes.Get(Say);
+        busy = false;
+        Say(problem ?? "The D3D12 runtime is installed.");
+    }
 
     async Task LoadSaves()
     {

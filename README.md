@@ -8,7 +8,7 @@
 
 <p align="center"><a href="https://mjostafa2229.github.io/ReD_LIne/"><b>▶ Try the launcher</b></a> &nbsp;·&nbsp; <a href="https://mjostafa2229.github.io/ReD_LIne/#menu"><b>▶ Try the in-game F10 menu</b></a></p>
 
-> **First release: v0.1.0.** It is an early release for modest PCs. The Windows build is the one the author plays on; the Linux build starts the Windows engine under Proton and has not been run against the game by the author yet. See [Download](#download).
+> **First release: v0.1.1.** It is an early release for modest PCs. The Windows build is the one the author plays on; the Linux build starts the Windows engine under Proton and has not been run against the game by the author yet. See [Download](#download).
 
 > **You need to get your own game files.** None are included, and none will be.
 
@@ -57,6 +57,7 @@ It is not claimed to be the fastest build for every PC. Proper before-and-after 
 | **Frame generation** | 2x to 4x, depending on your card |
 | **Frame cap** | 15, 20, 24, 30, 40 or 60 FPS, or no cap |
 | **Shaders** | Prepares them before the game appears, with a progress window |
+| **Setup** | One button downloads and checks the Microsoft D3D12 runtime |
 | **Mods** | Mods folder with an on/off switch per mod, and import from an older install |
 | **Saves** | Install ready-made saves; your own are backed up and can be restored |
 | **Console profile** | Run as Series S (lighter) or Series X |
@@ -99,9 +100,9 @@ Rough expectations:
 
 ## Download
 
-Get the files from the [latest release](https://github.com/mjostafa2229/ReD_LIne/releases/latest): `ReD_LIne-v0.1.0-windows-x64.zip` or `ReD_LIne-v0.1.0-linux-x64.zip`, and `SHA256SUMS.txt` to check them.
+Get the files from the [latest release](https://github.com/mjostafa2229/ReD_LIne/releases/latest): `ReD_LIne-v0.1.1-windows-x64.zip` or `ReD_LIne-v0.1.1-linux-x64.zip`, and `SHA256SUMS.txt` to check them.
 
-The zip holds the launcher and the engine only. The Microsoft D3D12 runtime (Agility SDK 1.620) is not included: take `D3D12Core.dll` and `d3d12SDKLayers.dll` from `build/native/bin/x64/` of the NuGet package `Microsoft.Direct3D.D3D12` 1.620.x and put them in the same folder as `ReD_LIne-engine.exe`. The upscaler DLLs (AMD FidelityFX, NVIDIA DLSS) are optional and also not included. `README.txt` in the zip has the details.
+The zip holds the launcher and the engine only. The Microsoft D3D12 runtime (Agility SDK 1.620.2) is not included: press **Get** next to "Get the D3D12 runtime" in the launcher (Game or System page). It downloads Microsoft's own package and checks it before use. The upscaler DLLs (AMD FidelityFX, NVIDIA DLSS) are optional and also not included. `README.txt` in the zip has the manual steps.
 
 ## How it works
 
@@ -173,7 +174,7 @@ The source is in this repository: `engine/` (the LARP-based engine, Rust) and `l
 - [x] Crowd, traffic and draw distance sliders
 - [x] Mirror reflection switch
 - [ ] Gameplay benchmarks
-- [x] First public release (v0.1.0)
+- [x] First public release (v0.1.1)
 - [x] Source code (`engine/` and `launcher/`)
 - [ ] Linux: run against the game and fix what breaks
 - [ ] More of VODKA's CPU speed-ups, once measured on a 4-core PC
