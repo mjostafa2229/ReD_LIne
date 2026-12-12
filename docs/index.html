@@ -15,7 +15,7 @@ p{color:#a0a0a6;margin:6px 0 16px;text-align:center;max-width:900px}
 canvas{width:min(100%,1280px);aspect-ratio:16/9;cursor:pointer;outline:none;border:1px solid #333;touch-action:pan-y}
 /* The launcher, as its window draws it: flat, one red line, rows of label, dotted leader and value */
 #wrap{width:100%;max-width:1120px;overflow-x:auto}
-#launcher{box-sizing:border-box;width:1120px;height:700px;background:#0d0c0b;color:#eae5db;display:flex;flex-direction:column;font:14.5px Bahnschrift,"Barlow Condensed","Segoe UI",sans-serif;border:1px solid #2e2b27;margin:auto;position:relative}
+#launcher{color-scheme:dark;box-sizing:border-box;width:1120px;height:700px;background:#0d0c0b;color:#eae5db;display:flex;flex-direction:column;font:14.5px Bahnschrift,"Barlow Condensed","Segoe UI",sans-serif;border:1px solid #2e2b27;margin:auto;position:relative}
 .top{display:flex;align-items:center;height:64px;border-bottom:2px solid #e1251b;flex:none}
 .logo{font:700 26px Bahnschrift,"Barlow Condensed",sans-serif;padding:0 28px 0 32px;color:#eae5db}.logo b{color:#e1251b;font-weight:700}
 nav{display:flex;height:100%;overflow:hidden}
@@ -33,7 +33,8 @@ nav button.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;hei
 .hd{color:#e1251b;font:700 11.5px Bahnschrift,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:16px 0 6px;display:flex;align-items:center;gap:12px}
 .hd::after{content:"";flex:1;height:1px;background:rgba(225,37,27,.3)}
 .r{display:flex;align-items:center;height:36px;gap:12px;position:relative}
-.r:hover{background:#181614;box-shadow:-14px 0 0 #181614,-14px 0 0 3px #e1251b inset}
+.r{isolation:isolate}
+.r:hover::before{content:"";position:absolute;left:-14px;right:-10px;top:0;bottom:0;background:#181614;border-left:3px solid #e1251b;z-index:-1}
 .r .l{font:14.5px "Segoe UI",sans-serif;white-space:nowrap}
 .r .dots{flex:1;border-bottom:1px dotted #484540;transform:translateY(6px);min-width:16px}
 .r .v{font:13.5px Consolas,"Cascadia Mono",monospace;display:flex;gap:22px;align-items:center}
@@ -99,7 +100,7 @@ const info=(title,hint,opts)=>{const r=$('.read');r.replaceChildren(el('h3',{tex
 const idle=pg=>{const r=$('.read');r.replaceChildren(el('h3',{textContent:pg[0]}),el('p',{textContent:pg[1]}),el('small',{textContent:'Point at a line to read about it. Click a value to change it.'}))};
 function line(label,hint,control,opts){
  const r=el('div',{className:'r'},el('span',{className:'l',textContent:label}),el('i',{className:'dots'}),control);
- r.onmouseenter=()=>info(label,hint,opts);return r}
+ r.onmouseenter=r.onclick=()=>info(label,hint,opts);return r}
 function pick(label,hint,items,value,on,key){
  let cur=value,v;
  if(items.length<=5&&items.every(i=>i.length<=11)){
