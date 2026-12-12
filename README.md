@@ -14,7 +14,7 @@
 
 ---
 
-> Known problems: [KNOWN_ISSUES.md](KNOWN_ISSUES.md). Found a bug? [Open an issue](https://github.com/mjostafa2229/ReD_LIne/issues/new/choose) and attach `cache/logs/play.log`.
+> Guides: [wiki pages](wiki/Home.md). Known problems: [KNOWN_ISSUES.md](KNOWN_ISSUES.md). Found a bug? [Open an issue](https://github.com/mjostafa2229/ReD_LIne/issues/new/choose) and attach `cache/logs/play.log`.
 
 ## Contents
 
