@@ -4,6 +4,8 @@
 
 <p align="center"><b>A launcher built to get more frames out of modest PCs.</b></p>
 
+<p align="center"><a href="https://buymeacoffee.com/mostafa3603"><b>&#9749; Buy me a coffee</b></a></p>
+
 <p align="center"><a href="https://mjostafa2229.github.io/ReD_LIne/"><b>▶ Try the launcher</b></a> &nbsp;·&nbsp; <a href="https://mjostafa2229.github.io/ReD_LIne/#menu"><b>▶ Try the in-game F10 menu</b></a></p>
 
 > **First release: v0.1.0.** It is an early release for modest PCs. The Windows build is the one the author plays on; the Linux build starts the Windows engine under Proton and has not been run against the game by the author yet. See [Download](#download).
