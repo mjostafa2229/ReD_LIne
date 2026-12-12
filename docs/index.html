@@ -13,40 +13,49 @@ p{color:#a0a0a6;margin:6px 0 16px;text-align:center;max-width:900px}
 .switcher button{background:#26262a;border:0;color:#fff;padding:10px 22px;cursor:pointer;font:600 18px Bahnschrift,"Barlow Condensed",sans-serif}
 .switcher button.on{background:#e62429}
 canvas{width:min(100%,1280px);aspect-ratio:16/9;cursor:pointer;outline:none;border:1px solid #333;touch-action:pan-y}
-/* The launcher, as its window draws it */
-#wrap{width:100%;max-width:900px;overflow-x:auto}
-#launcher{box-sizing:border-box;width:900px;height:700px;background:#000;color:#fff;display:flex;flex-direction:column;font:14px "Open Sans",sans-serif;border:1px solid #333;margin:auto}
-nav{display:flex;gap:24px;padding:8px 12px 0}
-nav button{background:none;border:0;border-bottom:2px solid transparent;color:#999;font:24px "Open Sans",sans-serif;padding:2px 0 4px;cursor:pointer}
-nav button.on{color:#fff;border-color:#0078d7}
-.body{flex:1;overflow-y:auto;padding:20px 28px}
-.row{display:grid;grid-template-columns:300px 1fr;align-items:center;margin:0 0 14px}
-select,input[type=text]{background:#000;color:#fff;border:1px solid #999;border-radius:3px;height:32px;padding:0 8px;font:14px "Open Sans",sans-serif;width:220px}
-select option{background:#222}
-.line{display:flex}.line input{flex:1}
-.btn{background:#333;color:#fff;border:0;border-radius:3px;height:32px;padding:0 9px;margin-left:1px;font:14px "Open Sans",sans-serif;cursor:pointer}
-.btns{display:flex;gap:8px;margin-bottom:12px}.btns .btn{margin:0}
-label{display:flex;gap:8px;align-items:center;margin:0 0 16px}
-input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#0078d7}
-details{border:1px solid #333;border-radius:3px;margin-bottom:8px}
-summary{padding:12px 16px;cursor:pointer}
-details>div{background:#2b2b2b;padding:20px 16px 6px}
-details .row{grid-template-columns:300px 1fr;margin-bottom:6px}
-.bottom{display:flex;align-items:center;padding:8px 16px 16px;gap:16px}
-#status{flex:1}
-#play{background:#333;border:0;color:#fff;border-radius:3px;font:700 22px "Open Sans",sans-serif;padding:12px 60px;cursor:pointer}
-.list{background:#2b2b2b;height:200px}
+/* The launcher, as its window draws it: flat, one red line, rows of label, dotted leader and value */
+#wrap{width:100%;max-width:1120px;overflow-x:auto}
+#launcher{box-sizing:border-box;width:1120px;height:700px;background:#0d0c0b;color:#eae5db;display:flex;flex-direction:column;font:14.5px Bahnschrift,"Barlow Condensed","Segoe UI",sans-serif;border:1px solid #2e2b27;margin:auto;position:relative}
+.top{display:flex;align-items:center;height:64px;border-bottom:2px solid #e1251b;flex:none}
+.logo{font:700 26px Bahnschrift,"Barlow Condensed",sans-serif;padding:0 28px 0 32px;color:#eae5db}.logo b{color:#e1251b;font-weight:700}
+nav{display:flex;height:100%;overflow:hidden}
+nav button{background:none;border:0;color:#857f78;font:700 13.5px Bahnschrift,"Barlow Condensed",sans-serif;letter-spacing:.02em;text-transform:uppercase;padding:0 12px;cursor:pointer;height:100%;position:relative}
+nav button:hover,nav button.on{color:#eae5db}
+nav button.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:7px;background:#e1251b}
+.main{flex:1;display:flex;min-height:0}
+.body{flex:1;overflow-y:auto;padding:26px 28px 20px 32px}
+.read{width:300px;flex:none;border-left:1px solid #2e2b27;margin:28px 32px 20px 0;padding-left:24px}
+.read h3{margin:0 0 10px;font:700 22px Bahnschrift,"Barlow Condensed",sans-serif}
+.read p{margin:0 0 14px;color:#857f78;text-align:left;font:14px "Segoe UI",sans-serif}
+.read small{color:#484540;font:12.5px "Segoe UI",sans-serif}
+.read em{display:block;color:#e1251b;font:700 11px Bahnschrift,sans-serif;font-style:normal;margin:16px 0 4px;letter-spacing:.06em}
+.read code{color:#484540;font:12.5px Consolas,"Cascadia Mono",monospace}
+.hd{color:#e1251b;font:700 11.5px Bahnschrift,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:16px 0 6px;display:flex;align-items:center;gap:12px}
+.hd::after{content:"";flex:1;height:1px;background:rgba(225,37,27,.3)}
+.r{display:flex;align-items:center;height:36px;gap:12px;position:relative}
+.r:hover{background:#181614;box-shadow:-14px 0 0 #181614,-14px 0 0 3px #e1251b inset}
+.r .l{font:14.5px "Segoe UI",sans-serif;white-space:nowrap}
+.r .dots{flex:1;border-bottom:1px dotted #484540;transform:translateY(6px);min-width:16px}
+.r .v{font:13.5px Consolas,"Cascadia Mono",monospace;display:flex;gap:22px;align-items:center}
+.o{cursor:pointer;color:#857f78;padding:6px 0;font-weight:400}.o:hover{color:#eae5db}
+.o.on{color:#eae5db;box-shadow:0 2px 0 #e1251b}
+.r select{background:#0d0c0b;color:#eae5db;border:0;font:13.5px Consolas,"Cascadia Mono",monospace;cursor:pointer;padding:4px 0}
+.r select:hover{color:#e1251b}
+.tg{background:none;border:0;font:13.5px Consolas,"Cascadia Mono",monospace;color:#857f78;cursor:pointer;padding:6px 0}.tg.on{color:#e1251b}
+.act{background:none;border:0;color:#eae5db;font:700 13.5px Bahnschrift,"Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer;padding:6px 0}.act:hover{color:#e1251b}
+.val{color:#857f78;font:13px Consolas,"Cascadia Mono",monospace;margin-right:14px}
+.foot{display:flex;align-items:stretch;height:76px;border-top:1px solid #2e2b27;flex:none}
+#status{flex:1;color:#857f78;font:13px "Segoe UI",sans-serif;padding:26px 32px}
+#play{width:260px;border:0;background:#e1251b;color:#0d0c0b;font:700 28px Bahnschrift,"Barlow Condensed",sans-serif;text-align:left;padding:0 32px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+#play:hover{background:#eae5db}
 [hidden]{display:none!important}
 /* Phones: the launcher stacks, and the menu shows its panel without the game beside it. */
-@media (max-width:700px){
+@media (max-width:760px){
  body{padding:12px 6px}
  #launcher{width:100%;height:auto;min-height:75vh}
- .row,details .row{grid-template-columns:1fr;gap:4px;margin-bottom:12px}
- select,input[type=text]{box-sizing:border-box;width:100%;min-width:0;height:38px}
- .line{flex-wrap:wrap;gap:4px}.line input{flex:1 0 100%}
- .btns{flex-wrap:wrap}.body{padding:16px 12px}
- nav{gap:18px}nav button{font-size:19px}
- #play{padding:12px 28px}
+ .read{display:none}.top{flex-wrap:wrap;height:auto;padding-top:8px}nav{overflow-x:auto;width:100%}nav button{height:44px}
+ .body{padding:16px 12px}.r{height:auto;min-height:36px;flex-wrap:wrap}.r .dots{display:none}.r .v{flex-wrap:wrap}
+ #play{width:140px;font-size:22px;padding:0 18px}#status{padding:14px 12px;font-size:12px}
  canvas{aspect-ratio:1060/1080;touch-action:none}
 }
 </style>
@@ -57,9 +66,9 @@ details .row{grid-template-columns:300px 1fr;margin-bottom:6px}
 <div class="switcher"><button id="bL" class="on">Launcher</button><button id="bM">In-game menu (F10)</button></div>
 <div id="wrap">
  <div id="launcher">
-  <nav></nav>
-  <div class="body"></div>
-  <div class="bottom"><span id="status">In the game: F9 shows FPS, F10 opens settings.</span><button id="play">PLAY</button></div>
+  <div class="top"><div class="logo"><span>ReD</span><b>_LIne</b></div><nav></nav></div>
+  <div class="main"><div class="body"></div><div class="read"></div></div>
+  <div class="foot"><span id="status">Ready.</span><button id="play"><span>PLAY</span><span>&#9656;</span></button></div>
  </div>
 </div>
 <canvas id="menu" width="1920" height="1080" tabindex="0" hidden></canvas>
@@ -71,49 +80,102 @@ function el(tag,props={},...kids){const e=Object.assign(document.createElement(t
 
 /* ---------- launcher ---------- */
 const PRESETS=["Extreme Low","Low","Medium","High","Ultra","Custom"];
-const boxes={};
-function select(items,value,on){const s=el('select');for(const i of items)s.append(el('option',{textContent:i,value:i}));s.value=value;if(on)s.onchange=()=>on(s.value);return s}
-const row=(label,ctl)=>el('div',{className:'row'},el('span',{textContent:label}),ctl);
-const check=(text,on)=>el('label',{},el('input',{type:'checkbox',checked:on}),text);
-const say=t=>$('#status').textContent=t;
-const button=(text)=>el('button',{className:'btn',textContent:text,onclick:()=>say('This is only a preview.')});
-const field=(text,...b)=>el('div',{className:'line'},el('input',{type:'text',readOnly:true,value:text}),...b);
-
-const preset=select(PRESETS,"Extreme Low",v=>apply(PRESETS.indexOf(v)));
-function apply(n){if(n>4)return;for(const s of CAT)if(s.p&&boxes[s.k])boxes[s.k].value=s.p[n]}
+const ctl={};            /* setting key -> {set(value)} */
+const PAGES=[
+ ["Game","The game file, the frame rate and how much memory it may use."],
+ ["Display","Resolution, upscaling and the picture itself.",["Display"]],
+ ["Textures","How sharp surfaces look, and how far the detail reaches.",["Textures","Texture distance"]],
+ ["Shadows","Sun, lamp and soft shadows.",["Shadows"]],
+ ["Lighting","Light, reflections and ray tracing.",["Lighting and reflections","Ray tracing"]],
+ ["World","Draw distance, crowds, water and effects.",[]],
+ ["Performance","Switches for weaker graphics cards, and for memory."],
+ ["Mods","Turn mods on and off, or bring them in."],
+ ["Saves","Install a ready-made save, or get your own back."],
+ ["System","Folders, imports, logs and licenses."]];
 const mine={resolution:"1920x1080",upscaler:"fsr",upscaler_sharpening:"0.3",frame_generation:"2x",frame_generator:"mvfg",motion_blur:"off"};
-
-const play=el('div',{},
- row('Game file',field('C:\\Games\\game_scarlett_master.exe',button('Browse...'))),
- row('Cache folder (pipelines, shaders)',field('C:\\Games\\ReD_LIne\\cache',button('Change...'),button('Default'))),
- row('Graphics preset',preset),
- row('Frame rate cap',select(["15","20","30","40","60","unlimited"],"30")),
- row('Run as',select(["Series S","Series X"],"Series S")),
- row('Streaming memory (MB)',select(["default","1500","2000","2500","3000","3500"],"3500")),
- check('Prepare pipelines before the game appears',true),
- check('Fix indoor glow (GTX cards without ray tracing; leave off on RTX and new AMD cards)',true),
- check('Turn off mirror reflections (experimental; mirrors look frozen or black)',false),
- check('Extra speed switches (experimental; turn off if the game crashes)',true),
- el('div',{className:'btns'},button('Import saves and shaders from old install...'),button('Open logs folder'),button('Licenses')));
-
-const gfx=el('div',{},el('p',{textContent:'"default" leaves the game\'s own value. Changing anything a preset sets switches to Custom.',style:'color:#fff;text-align:left;margin-top:0'}));
-for(const g of [...new Set(CAT.map(s=>s.g))]){
- const inner=el('div');
- for(const s of CAT.filter(s=>s.g===g)){
-  boxes[s.k]=select(["default",...s.c],mine[s.k]||(s.p?s.p[0]:"default"),()=>{if(s.p)preset.value="Custom"});
-  inner.append(row(s.l,boxes[s.k]));
+const say=t=>$('#status').textContent=t;
+const info=(title,hint,opts)=>{const r=$('.read');r.replaceChildren(el('h3',{textContent:title}),el('p',{textContent:hint}));if(opts)r.append(el('em',{textContent:'OPTIONS'}),el('code',{textContent:opts.join('   ')}))};
+const idle=pg=>{const r=$('.read');r.replaceChildren(el('h3',{textContent:pg[0]}),el('p',{textContent:pg[1]}),el('small',{textContent:'Point at a line to read about it. Click a value to change it.'}))};
+function line(label,hint,control,opts){
+ const r=el('div',{className:'r'},el('span',{className:'l',textContent:label}),el('i',{className:'dots'}),control);
+ r.onmouseenter=()=>info(label,hint,opts);return r}
+function pick(label,hint,items,value,on,key){
+ let cur=value,v;
+ if(items.length<=5&&items.every(i=>i.length<=11)){
+  v=el('span',{className:'v'});
+  const set=x=>{cur=x;[...v.children].forEach(o=>o.className='o'+(o.textContent===x?' on':''))};
+  for(const i of items)v.append(el('b',{className:'o',textContent:i,onclick:()=>{set(i);on&&on(i)}}));
+  set(value);if(key)ctl[key]={set};
+ }else{
+  const s=el('select');for(const i of items)s.append(el('option',{textContent:i,value:i}));s.value=value;
+  s.onchange=()=>on&&on(s.value);v=el('span',{className:'v'},s);
+  if(key)ctl[key]={set:x=>{s.value=x}};
  }
- gfx.append(el('details',{open:g==="Display"},el('summary',{textContent:g}),inner));
-}
-const mods=el('div',{},check('Load mods',true),el('div',{className:'btns'},button('Open mods folder'),button('Import from a CNF folder...'),button('Refresh')),check('ExampleMod.asi',true));
-const saves=el('div',{},el('p',{textContent:'Install a ready-made save. Your own saves are kept the first time, and "Restore my saves" brings them back. Close the game first.',style:'color:#fff;text-align:left;margin-top:0'}),
- el('div',{className:'btns'},button('Install'),button('Restore my saves'),button('Open saves folder'),button('Load list')),el('div',{className:'list'}));
-[["Play",play],["Graphics",gfx],["Mods",mods],["Saves",saves]].forEach(([name,page],i)=>{
- page.hidden=i>0;$('.body').append(page);
+ return line(label,hint,v,items)}
+function toggle(label,hint,on){
+ const b=el('button',{className:'tg'+(on?' on':'')});const paint=()=>b.textContent=b.classList.contains('on')?'[ ON ]':'[ OFF ]';paint();
+ const flip=()=>{b.classList.toggle('on');paint()};b.onclick=flip;
+ return line(label,hint,el('span',{className:'v'},b))}
+function action(label,hint,text,val){
+ const b=el('button',{className:'act',textContent:text+' \u25B8',onclick:()=>say('This is only a preview.')});
+ return line(label,hint,el('span',{className:'v'},val?el('span',{className:'val',textContent:val}):'',b))}
+const head=t=>el('div',{className:'hd',textContent:t});
+
+function apply(n){if(n>4)return;for(const s of CAT)if(s.p&&ctl[s.k])ctl[s.k].set(s.p[n])}
+const presetRow=pick('Graphics preset','Sets many options at once. Changing one afterwards makes it Custom.',PRESETS,"Extreme Low",v=>apply(PRESETS.indexOf(v)),'__preset');
+
+function catPage(groups){
+ const page=el('div');const named=PAGES.flatMap(p=>p[2]||[]);
+ const mineG=groups.length?groups:[...new Set(CAT.map(s=>s.g))].filter(g=>!named.includes(g));
+ for(const g of mineG){
+  if(mineG.length>1)page.append(head(g));
+  for(const s of CAT.filter(s=>s.g===g))
+   page.append(pick(s.l,'Choose "default" to keep the game\'s own value.',["default",...s.c],mine[s.k]||(s.p?s.p[0]:"default"),()=>{if(s.p)ctl.__preset.set("Custom")},s.k));
+ }
+ return page}
+
+const pages=[
+ el('div',{},
+  action('Game file','The game\'s main program (game_scarlett_master.exe).','Browse','game_scarlett_master.exe'),
+  presetRow,
+  pick('Frame rate cap','The frame rate the game aims for. 24 gives the most even frames on a weak CPU.',["15","20","24","30","40","60","unlimited"],"24"),
+  pick('Run as','Which Xbox the game thinks it is. Series S asks for less.',["Series S","Series X"],"Series S"),
+  pick('Streaming memory (MB)','Memory the game may use to stream the world. Lower it if the card runs out.',["default","1500","2000","2500","3000","3500"],"3000")),
+ catPage(["Display"]),catPage(["Textures","Texture distance"]),catPage(["Shadows"]),catPage(["Lighting and reflections","Ray tracing"]),catPage([]),
+ el('div',{},
+  head('Cards without ray tracing (GTX 16 series and older)'),
+  toggle('Drop the ray-tracing passes','Removes the red dot rows on cars, floors and walls. Leave on for GTX cards; turn off on RTX and new AMD cards.',true),
+  toggle('Fix indoor glow','Stops the glow inside buildings on GTX cards without ray tracing. Leave off on RTX and new AMD cards.',true),
+  head('Memory'),
+  toggle('Save graphics card memory','For 720p on 6 GB cards: keeps card memory free. Streaming memory is held at 3000.',false),
+  toggle('Prepare pipelines before the game appears','Builds the shaders first, with a progress window, so the game itself does not stutter.',true),
+  head('Experimental'),
+  toggle('Extra speed switches','Experimental. Turn this off if the game crashes.',false),
+  toggle('Turn off mirror reflections','Experimental. Mirrors may look frozen or black.',false)),
+ el('div',{},
+  toggle('Load mods','Switches every mod off or on without moving files.',true),
+  action('Open the mods folder','Opens the folder where mods go.','Open'),
+  action('Import from a CNF folder','Copies mods from a CNF folder (or its mods folder).','Import'),
+  head('Installed'),toggle('ExampleMod.asi','A mod file.',true)),
+ el('div',{},
+  head('Ready-made saves. Your own are kept the first time. Close the game first.'),
+  action('Restore my saves','Brings your own saves back.','Restore'),
+  action('Open the saves folder','Opens the folder holding the saves.','Open'),
+  action('Reload the list','Fetches the list of ready-made saves again.','Reload'),
+  head('Available'),action('Example save','A ready-made save.','Install')),
+ el('div',{},
+  action('Cache folder','Where pipelines and shaders are kept.','Change','C:\\Games\\ReD_LIne\\cache'),
+  action('Use the default cache folder','Puts the cache back next to the launcher.','Reset'),
+  action('Import saves and shaders from an old install','Copies saves and prepared shaders from an old runner folder. This can take minutes.','Import'),
+  action('Open the logs folder','Opens the folder with play.log.','Open'),
+  action('Licenses','Shows the licenses of the parts ReD_LIne uses.','Show'))];
+PAGES.forEach(([name],i)=>{
+ pages[i].hidden=i>0;$('.body').append(pages[i]);
  const b=el('button',{textContent:name,className:i?'':'on'});
- b.onclick=()=>{[...$('.body').children].forEach(p=>p.hidden=p!==page);[...$('nav').children].forEach(x=>x.className=x===b?'on':'')};
+ b.onclick=()=>{pages.forEach(p=>p.hidden=p!==pages[i]);[...$('nav').children].forEach(x=>x.className=x===b?'on':'');$('.body').scrollTop=0;idle(PAGES[i])};
  $('nav').append(b);
 });
+idle(PAGES[0]);
 $('#play').onclick=()=>say('This is only a preview: there is no game here.');
 
 /* ---------- the F10 menu: a port of the game's own painting code ---------- */

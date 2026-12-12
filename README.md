@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://mjostafa2229.github.io/ReD_LIne/"><b>▶ Try the launcher</b></a> &nbsp;·&nbsp; <a href="https://mjostafa2229.github.io/ReD_LIne/#menu"><b>▶ Try the in-game F10 menu</b></a></p>
 
-> **Work in progress.** There is no download and no source code here yet. Both will be added when the project is finished.
+> **First release: v0.1.0.** It is an early release for modest PCs. The Windows build is the one the author plays on; the Linux build starts the Windows engine under Proton and has not been run against the game by the author yet. See [Download](#download).
 
 > **You need to get your own game files.** None are included, and none will be.
 
@@ -19,11 +19,13 @@
 - [Features](#features)
 - [Performance options](#performance-options)
 - [Target hardware](#target-hardware)
-- [How it will work](#how-it-will-work)
+- [Download](#download)
+- [How it works](#how-it-works)
 - [Folder layout](#folder-layout)
 - [In-game keys](#in-game-keys)
 - [FAQ](#faq)
 - [Troubleshooting](#troubleshooting)
+- [Build from source](#build-from-source)
 - [Roadmap](#roadmap)
 - [Credits](#credits)
 - [Disclaimer](#disclaimer)
@@ -49,7 +51,7 @@ It is not claimed to be the fastest build for every PC. Proper before-and-after 
 | **Graphics** | Presets from Extreme Low to Ultra, plus individual settings for textures, shadows, lighting, water, world detail and more |
 | **Upscaling** | FSR or DLSS, with selectable render size and sharpening |
 | **Frame generation** | 2x to 4x, depending on your card |
-| **Frame cap** | 15, 20, 30, 40 or 60 FPS, or no cap |
+| **Frame cap** | 15, 20, 24, 30, 40 or 60 FPS, or no cap |
 | **Shaders** | Prepares them before the game appears, with a progress window |
 | **Mods** | Mods folder with an on/off switch per mod, and import from an older install |
 | **Saves** | Install ready-made saves; your own are backed up and can be restored |
@@ -91,9 +93,13 @@ Rough expectations:
 - At least 16 GB of memory and a large page file
 - An SSD with plenty of free space for the game and shader cache
 
-## How it will work
+## Download
 
-Once the download is available:
+Get the files from the [latest release](https://github.com/mjostafa2229/ReD_LIne/releases/latest): `ReD_LIne-v0.1.0-windows-x64.zip` or `ReD_LIne-v0.1.0-linux-x64.zip`, and `SHA256SUMS.txt` to check them.
+
+The zip holds the launcher and the engine only. The Microsoft D3D12 runtime (Agility SDK 1.620) is not included: take `D3D12Core.dll` and `d3d12SDKLayers.dll` from `build/native/bin/x64/` of the NuGet package `Microsoft.Direct3D.D3D12` 1.620.x and put them in the same folder as `ReD_LIne-engine.exe`. The upscaler DLLs (AMD FidelityFX, NVIDIA DLSS) are optional and also not included. `README.txt` in the zip has the details.
+
+## How it works
 
 1. Open `ReD_LIne.exe`.
 2. Press **Browse** and choose your own game's executable.
@@ -150,6 +156,10 @@ No. It adds in-between frames, so motion looks smoother, but input still follows
 
 Logs are in `cache/logs/`.
 
+## Build from source
+
+The source is in this repository: `engine/` (the LARP-based engine, Rust) and `launcher/` (the launcher, C# with Avalonia, .NET 8). Both are licensed GPL-3.0-or-later; see `LICENSE`. The engine builds for Windows (`x86_64-pc-windows-msvc`, for example with `cargo xwin build --target x86_64-pc-windows-msvc -p larp --profile zen2`); the replacement shaders need DXC. The launcher builds with `dotnet publish launcher/src/UniLauncher.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true` (use `linux-x64` for Linux). `tools/make-linux-package.sh` assembles the Linux folder.
+
 ## Roadmap
 
 - [x] Launcher with graphics presets
@@ -159,14 +169,17 @@ Logs are in `cache/logs/`.
 - [x] Crowd, traffic and draw distance sliders
 - [x] Mirror reflection switch
 - [ ] Gameplay benchmarks
-- [ ] First public release
-- [ ] Source code
+- [x] First public release (v0.1.0)
+- [x] Source code (`engine/` and `launcher/`)
+- [ ] Linux: run against the game and fix what breaks
+- [ ] More of VODKA's CPU speed-ups, once measured on a 4-core PC
 
 ## Credits
 
 - [LARP](https://github.com/larpcity/larp) and its contributors: the compatibility layer ReD_LIne's engine is built on (GPL-3.0-or-later).
 - The authors of the upstream pull requests included in the engine: crowd and traffic sliders, recording thread priority, smaller memory blocks for 6 GB cards, and the streaming fix.
 - [AmericasLauncher](https://github.com/isaac-btw/AmericasLauncher): the save system idea and the ready-made saves.
+- [VODKA](https://github.com/skuza-oss/vodka) by skuza (GPL-3.0-or-later): the sleep-then-spin frame wait and the frame-thread priority in the engine follow its code.
 - AMD FidelityFX and NVIDIA DLSS for upscaling and frame generation.
 
 ## Disclaimer
